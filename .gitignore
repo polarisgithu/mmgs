@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+runs/
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.out
+events.out.tfevents.*
+
+# Local configuration and credentials
+*.local.yaml
+.env
+.env.*
+!.env.example
+
+# Local datasets and logs
+data/
+datasets/
+*.log
+
+# Local documents and outputs
+/paper/
+/test/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store

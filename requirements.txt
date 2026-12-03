@@ -1,0 +1,11 @@
+numpy
+opencv-python
+Pillow
+scipy
+torch
+tensorboard
+tqdm
+PyYAML
+
+# Install the CUDA Gaussian rasterizer extension separately:
+# diff_gaussian_rasterization
