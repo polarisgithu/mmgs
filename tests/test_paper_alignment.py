@@ -1,15 +1,15 @@
 import unittest
 import torch
-from config import RASplatConfig
+from config import MMGSConfig
 from core.mc_stereo_human import MCStereoHuman
 from lib.voxel_gaussian import VoxelGaussianRegressor
-from lib.network import RASplatModel
+from lib.network import MMGSModel
 from lib.losses import sequence_loss
 
 
 class PaperAlignmentTests(unittest.TestCase):
     def setUp(self):
-        self.cfg = RASplatConfig().get_cfg()
+        self.cfg = MMGSConfig().get_cfg()
 
     def test_shared_voxels_and_scene_isolation(self):
         model = VoxelGaussianRegressor(self.cfg)
@@ -62,7 +62,7 @@ class PaperAlignmentTests(unittest.TestCase):
         self.assertEqual(one.item(), 2.)
 
     def test_joint_training(self):
-        model = RASplatModel(self.cfg, with_gaussian=True)
+        model = MMGSModel(self.cfg, with_gaussian=True)
         self.assertTrue(all(p.requires_grad for p in model.parameters()))
 
     def _lr_camera_data(self, left_cx=0., right_cx=0.):
@@ -76,7 +76,7 @@ class PaperAlignmentTests(unittest.TestCase):
         }
 
     def test_lr_inverse_flows(self):
-        model = RASplatModel(self.cfg)
+        model = MMGSModel(self.cfg)
         left = torch.full((1, 1, 5, 32), 4.)
         error = model._left_right_consistency(left, -left, self._lr_camera_data())
         # Include image borders wherever the correspondence is in bounds.
@@ -84,7 +84,7 @@ class PaperAlignmentTests(unittest.TestCase):
         torch.testing.assert_close(error[1, :, :, 4:], torch.zeros_like(error[1, :, :, 4:]))
 
     def test_lr_known_residual_and_gradients(self):
-        model = RASplatModel(self.cfg)
+        model = MMGSModel(self.cfg)
         left = torch.full((1, 1, 5, 32), 4., requires_grad=True)
         right = torch.full_like(left, -3., requires_grad=True)
         error = model._left_right_consistency(left, right, self._lr_camera_data())
@@ -96,7 +96,7 @@ class PaperAlignmentTests(unittest.TestCase):
             self.assertGreater(flow.grad.abs().sum().item(), 0.)
 
     def test_lr_spatially_varying_subpixel_correspondence(self):
-        model = RASplatModel(self.cfg)
+        model = MMGSModel(self.cfg)
         x = torch.arange(32, dtype=torch.float32).view(1, 1, 1, 32)
         # Analytic inverse coordinate maps: x_R = 1.25*x_L + 2,
         # x_L = (x_R - 2)/1.25. Linear fields interpolate exactly.
@@ -107,14 +107,14 @@ class PaperAlignmentTests(unittest.TestCase):
         torch.testing.assert_close(error[1, :, :, 2:], torch.zeros_like(error[1, :, :, 2:]), atol=1e-7, rtol=0)
 
     def test_lr_out_of_bounds(self):
-        model = RASplatModel(self.cfg)
+        model = MMGSModel(self.cfg)
         left = torch.full((1, 1, 5, 32), 4.)
         error = model._left_right_consistency(left, -left, self._lr_camera_data())
         torch.testing.assert_close(error[0, :, :, 28:], torch.ones_like(error[0, :, :, 28:]))
         torch.testing.assert_close(error[1, :, :, :4], torch.ones_like(error[1, :, :, :4]))
 
     def test_lr_different_principal_points(self):
-        model = RASplatModel(self.cfg)
+        model = MMGSModel(self.cfg)
         x = torch.arange(32, dtype=torch.float32).view(1, 1, 1, 32)
         left = (.25 * x + 2).expand(1, 1, 5, 32)
         right = ((x - 2) / 1.25 - x).expand_as(left)
@@ -126,7 +126,7 @@ class PaperAlignmentTests(unittest.TestCase):
         import tempfile
         from pathlib import Path
         from lib.experiment import load_checkpoint
-        model = RASplatModel(self.cfg, with_gaussian=True)
+        model = MMGSModel(self.cfg, with_gaussian=True)
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "legacy.pth"
             torch.save({"network": {"gs_parm_regresser.voxel_feat_mlp.0.weight": torch.zeros(64,72)}}, path)

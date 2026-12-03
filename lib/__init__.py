@@ -1,1 +1,1 @@
-"""RASplat data, model, rendering and training utilities."""
+"""mmgs data, model, rendering and training utilities."""

@@ -7,10 +7,10 @@ import numpy as np
 import torch
 from tqdm import tqdm
 
-from config import RASplatConfig
+from config import MMGSConfig
 from lib.experiment import load_checkpoint, save_json
 from lib.human_loader import StereoHumanDataset
-from lib.network import RASplatModel
+from lib.network import MMGSModel
 from lib.rendering import render_novel_view
 
 
@@ -25,7 +25,7 @@ def validate_args(args):
         raise FileNotFoundError(f"--checkpoint does not exist: {checkpoint}")
 
 
-class RASplatInference:
+class MMGSInference:
     """Single-GPU inference for novel-view RGB and optional inverse depth."""
 
     def __init__(self, cfg, checkpoint, output, save_depth=False, depth_only=False):
@@ -35,7 +35,7 @@ class RASplatInference:
         self.save_depth = save_depth
         self.depth_only = depth_only
         self.dataset = StereoHumanDataset(cfg.dataset, phase="test")
-        self.model = RASplatModel(cfg, with_gaussian=True).to(self.device)
+        self.model = MMGSModel(cfg, with_gaussian=True).to(self.device)
         load_checkpoint(checkpoint, self.model, self.device)
         self.model.eval()
 
@@ -209,7 +209,7 @@ class RASplatInference:
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Single-GPU RASplat inference")
+    parser = argparse.ArgumentParser(description="Single-GPU mmgs inference")
     parser.add_argument("--config", default="config/stage2.yaml")
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--data-root", required=True)
@@ -231,7 +231,7 @@ def main():
         level=logging.INFO,
         format="%(asctime)s %(levelname)-8s [%(filename)s:%(lineno)d] %(message)s",
     )
-    cfg = RASplatConfig().load(args.config).get_cfg()
+    cfg = MMGSConfig().load(args.config).get_cfg()
     cfg.defrost()
     cfg.batch_size = 1
     cfg.dataset.test_data_root = args.data_root
@@ -242,7 +242,7 @@ def main():
     cfg.freeze()
     Path(args.output).mkdir(parents=True, exist_ok=True)
 
-    RASplatInference(
+    MMGSInference(
         cfg,
         args.checkpoint,
         args.output,

@@ -1,12 +1,12 @@
 import torch
-from config import RASplatConfig
-from lib.network import RASplatModel
+from config import MMGSConfig
+from lib.network import MMGSModel
 torch.manual_seed(1314)
-cfg=RASplatConfig().get_cfg()
+cfg=MMGSConfig().get_cfg()
 cfg.raft.max_disp=32
 cfg.raft.train_iters=18
 cfg.raft.mixed_precision=False
-model=RASplatModel(cfg,with_gaussian=True).cuda().train()
+model=MMGSModel(cfg,with_gaussian=True).cuda().train()
 model.raft_stereo.freeze_bn()
 data={}
 for name,baseline in [('lmain',10.),('rmain',-10.)]:

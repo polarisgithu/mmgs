@@ -78,7 +78,7 @@ class ConfigNode:
 
 
 DEFAULTS = {
-    "name": "rasplat",
+    "name": "mmgs",
     "stage1_ckpt": None,
     "restore_ckpt": None,
     "lr": 2e-4,
@@ -145,7 +145,7 @@ DEFAULTS = {
 }
 
 
-class RASplatConfig:
+class MMGSConfig:
     def __init__(self):
         self.cfg = ConfigNode(DEFAULTS)
 
@@ -160,4 +160,4 @@ class RASplatConfig:
         return self.cfg.clone()
 
 
-ConfigStereoHuman = RASplatConfig
+ConfigStereoHuman = MMGSConfig

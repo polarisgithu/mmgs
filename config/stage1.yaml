@@ -1,4 +1,4 @@
-name: rasplat_stage1
+name: mmgs_stage1
 
 restore_ckpt: null
 lr: 0.0002
@@ -19,7 +19,7 @@ dataset:
   # If true, rectified stereo data is cached under data_root/rectified_local/.
   use_processed_data: true
   # Replace this with the dataset root that contains train/ and val/.
-  data_root: /path/to/RASplat_dataset
+  data_root: /path/to/mmgs_dataset
 
 raft:
   mixed_precision: true

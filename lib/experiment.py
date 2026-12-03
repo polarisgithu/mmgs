@@ -88,7 +88,7 @@ def save_checkpoint(path, model, optimizer, scheduler, step):
     torch.save(
         {
             "total_steps": int(step),
-            "implementation": "rasplat_paper_v2",
+            "implementation": "mmgs_paper_v2",
             "network": model.state_dict(),
             "optimizer": optimizer.state_dict(),
             "scheduler": scheduler.state_dict(),

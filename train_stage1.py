@@ -10,7 +10,7 @@ from torch.cuda.amp import GradScaler
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from config import RASplatConfig
+from config import MMGSConfig
 from lib.experiment import (
     ScalarLogger,
     load_checkpoint,
@@ -19,7 +19,7 @@ from lib.experiment import (
     save_checkpoint,
 )
 from lib.human_loader import StereoHumanDataset
-from lib.network import RASplatModel
+from lib.network import MMGSModel
 
 
 def validate_config(cfg):
@@ -45,7 +45,7 @@ class Stage1Trainer:
     def __init__(self, cfg):
         self.cfg = cfg
         self.device = torch.device("cuda")
-        self.model = RASplatModel(cfg, with_gaussian=False).to(self.device)
+        self.model = MMGSModel(cfg, with_gaussian=False).to(self.device)
 
         self.train_set = StereoHumanDataset(cfg.dataset, phase="train")
         self.val_set = StereoHumanDataset(cfg.dataset, phase="val")
@@ -180,7 +180,7 @@ class Stage1Trainer:
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Single-GPU RASplat Stage-1 training")
+    parser = argparse.ArgumentParser(description="Single-GPU mmgs Stage-1 training")
     parser.add_argument("--config", default="config/stage1.yaml")
     return parser.parse_args()
 
@@ -191,7 +191,7 @@ def main():
         level=logging.INFO,
         format="%(asctime)s %(levelname)-8s [%(filename)s:%(lineno)d] %(message)s",
     )
-    cfg = RASplatConfig().load(args.config).get_cfg()
+    cfg = MMGSConfig().load(args.config).get_cfg()
     validate_config(cfg)
     prepare_run(cfg, args.config)
 

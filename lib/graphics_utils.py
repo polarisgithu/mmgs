@@ -1,4 +1,4 @@
-"""Camera geometry helpers used by RASplat."""
+"""Camera geometry helpers used by mmgs."""
 
 import torch
 import math

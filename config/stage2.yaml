@@ -1,4 +1,4 @@
-name: rasplat_stage2
+name: mmgs_stage2
 
 # Set stage1_ckpt for a fresh Stage-2 run. Set restore_ckpt only when resuming
 # an interrupted Stage-2 run.
@@ -24,7 +24,7 @@ dataset:
   # If true, rectified stereo data is cached under data_root/rectified_local/.
   use_processed_data: true
   # Replace this with the dataset root that contains train/ and val/.
-  data_root: /path/to/RASplat_dataset
+  data_root: /path/to/mmgs_dataset
   bg_color: [0, 0, 0]
 
 raft:

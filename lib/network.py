@@ -13,8 +13,8 @@ from lib.utils import depth2pc, flow2depth
 from lib.voxel_gaussian import VoxelGaussianRegressor
 
 
-class RASplatModel(nn.Module):
-    """Two-stage RASplat model.
+class MMGSModel(nn.Module):
+    """Two-stage mmgs model.
 
     Stage 1 sets ``with_gaussian=False`` and trains the MC-Stereo frontend.
     Stage 2 sets ``with_gaussian=True`` and adds reliability-aware voxel
@@ -280,4 +280,4 @@ class RASplatModel(nn.Module):
 
 
 # Compatibility alias for existing checkpoints/scripts.
-RtStereoHumanModel = RASplatModel
+RtStereoHumanModel = MMGSModel

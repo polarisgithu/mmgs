@@ -1,4 +1,4 @@
-"""Gaussian rasterization wrapper used by RASplat."""
+"""Gaussian rasterization wrapper used by mmgs."""
 
 import torch
 import math

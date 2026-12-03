@@ -1,3 +1,3 @@
-from .config import RASplatConfig
+from .config import MMGSConfig
 
-__all__ = ["RASplatConfig"]
+__all__ = ["MMGSConfig"]

@@ -1,12 +1,12 @@
-# RASplat
+# mmgs
 
 ## Installation
 
 Use Python 3.10, PyTorch 2.0.1, and CUDA 11.8.
 
 ```bash
-conda create -n rasplat python=3.10 -y
-conda activate rasplat
+conda create -n mmgs python=3.10 -y
+conda activate mmgs
 
 python -m pip install torch==2.0.1 --index-url https://download.pytorch.org/whl/cu118
 python -m pip install -r requirements.txt "numpy<2" "opencv-python<4.12"
